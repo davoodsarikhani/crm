@@ -1,0 +1,164 @@
+/* پایه */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  direction: rtl;
+  background-color: #f5f5f7;
+  color: #111827;
+  font-family: "Vazirmatn", system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow: hidden;
+  /* بسیار مهم: صفحهٔ اصلی اسکرول نداشته باشد */
+}
+
+/* ریشه اپ */
+.app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* نوار بالا */
+.topbar {
+  height: 56px;
+  flex-shrink: 0;
+}
+
+/* لایه زیر تاپ‌بار */
+.layout {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  /* ناوبار سمت راست */
+  overflow: hidden;
+  /* جلوگیری از اسکرول کلی */
+}
+
+/* اسکرول‌پذیر با اسکرول‌بار مخفی */
+.scroll-y-hidden {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+.scroll-y-hidden::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* ناوبار سمت راست */
+.sidenav {
+  width: 260px;
+  flex-shrink: 0;
+  background: #0f172a;
+  color: #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 10px;
+}
+
+/* لوگوی بالای ناوبار */
+.sidenav-logo {
+  font-weight: 700;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+/* گروه‌های منو */
+.sidenav-section {
+  margin-top: 16px;
+}
+
+.sidenav-section-title {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9ca3af;
+  margin-bottom: 6px;
+}
+
+/* آیتم‌ها */
+.sidenav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidenav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 13px;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.sidenav-item-icon {
+  display: inline-flex;
+  font-size: 18px;
+}
+
+.sidenav-item:hover {
+  background: rgba(148, 163, 184, 0.25);
+}
+
+/* آیتم فعال (الان دستی، بعداً با روتینگ) */
+.sidenav-item.active {
+  background: #4f46e5;
+  color: #f9fafb;
+}
+
+/* رنگ پیش‌فرض متن منوها (غیرفعال) */
+.sidenav-item-label {
+  color: #e2e8f0;
+  /* روشن و خوانا روی زمینه تیره */
+}
+
+/* اگر دوست داری آیکون‌ها هم روشن‌تر بشن */
+.sidenav-item-icon {
+  color: #a5b4fc;
+}
+
+/* آیتم فعال: متن سفید کامل */
+.sidenav-item.active .sidenav-item-label {
+  color: #ffffff;
+}
+
+/* اگر لینک‌ها خودشون رنگ پیشفرض مرورگر می‌گیرن: */
+.sidenav-item {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* محتوای اصلی */
+.content {
+  flex: 1;
+  min-width: 0;
+  /* مهم برای جلوگیری از اسکرول افقی */
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* نمونه‌ای از یک کارت ساده محتوا */
+.content-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
